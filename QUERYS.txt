@@ -1,0 +1,13 @@
+Cluster Disk Usage 
+100 - (
+  sum(node_filesystem_avail_bytes{mountpoint="/", fstype!=""})
+  /
+  sum(node_filesystem_size_bytes{mountpoint="/", fstype!=""})
+  * 100
+)
+
+Used 
+sum(node_filesystem_size_bytes{mountpoint="/", fstype!=""}) - sum(node_filesystem_avail_bytes{mountpoint="/", fstype!=""})
+
+Total
+sum(node_filesystem_size_bytes{mountpoint="/", fstype!=""})
